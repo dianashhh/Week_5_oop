@@ -1,0 +1,83 @@
+# Parent class
+class Instrument:
+    def __init__(self, name, material):
+        self._name = name          # Protected attribute
+        self._material = material  # Protected attribute
+    
+    def play_sound(self):
+        return f"The {self._name} makes a sound."
+
+    def info(self):
+        return f"{self._name} is made of {self._material}."
+
+    # Encapsulation: Getter & Setter for material
+    def get_material(self):
+        return self._material
+
+    def set_material(self, new_material):
+        if new_material:  # ensure not empty
+            self._material = new_material
+        else:
+            print("Invalid material!")
+
+
+# Child class - Guitar
+class Guitar(Instrument):
+    def __init__(self, name, material, string_count):
+        super().__init__(name, material)
+        self.__string_count = string_count  # Private attribute
+    
+    def play_sound(self):  # Polymorphism (override)
+        return f"The {self._name} strums melodically with its {self.__string_count} strings."
+
+    # Encapsulation: Getter & Setter for string_count
+    def get_string_count(self):
+        return self.__string_count
+
+    def set_string_count(self, new_count):
+        if isinstance(new_count, int) and new_count > 0:
+            self.__string_count = new_count
+        else:
+            print("Invalid string count!")
+
+
+# Child class - Drum
+class Drum(Instrument):
+    def __init__(self, name, material, drum_type):
+        super().__init__(name, material)
+        self.__drum_type = drum_type  # Private attribute
+
+    def play_sound(self):  # Polymorphism
+        return f"The {self.__drum_type} {self._name} produces a deep rhythmic beat."
+
+    # Encapsulation: Getter & Setter
+    def get_drum_type(self):
+        return self.__drum_type
+
+    def set_drum_type(self, new_type):
+        if new_type:
+            self.__drum_type = new_type
+        else:
+            print("Invalid drum type!")
+
+
+# Example usage
+guitar = Guitar("Acoustic Guitar", "Wood", 6)
+drum = Drum("Drum", "Metal & Leather", "Bass")
+
+print(guitar.info())
+print(guitar.play_sound())
+
+# Encapsulation in action
+print("\n--- Changing Encapsulated Attributes ---")
+print("Old material:", guitar.get_material())
+guitar.set_material("Carbon Fiber")
+print("New material:", guitar.get_material())
+
+print("Old string count:", guitar.get_string_count())
+guitar.set_string_count(12)
+print("New string count:", guitar.get_string_count())
+
+print("\nDrum info before change:", drum.get_drum_type())
+drum.set_drum_type("Snare")
+print("Drum info after change:", drum.get_drum_type())

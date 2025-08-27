@@ -1,0 +1,33 @@
+# polymorphic_moves.py
+
+class Car:
+    def move(self):
+        print("Car: Driving 🚗")
+
+class Plane:
+    def move(self):
+        print("Plane: Flying ✈️")
+
+class Boat:
+    def move(self):
+        print("Boat: Sailing ⛵")
+
+class Dog:
+    def move(self):
+        print("Dog: Running 🐕")
+
+class Snake:
+    def move(self):
+        print("Snake: Slithering 🐍")
+
+
+def demo_moves():
+    # A mixed collection: vehicles + animals
+    actors = [Car(), Plane(), Boat(), Dog(), Snake()]
+    for actor in actors:
+        # Duck typing in action: each class defines move() differently
+        actor.move()
+
+
+if __name__ == "__main__":
+    demo_moves()
